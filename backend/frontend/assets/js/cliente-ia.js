@@ -81,7 +81,7 @@
     if (codigo === 'not-allowed' || codigo === 'service-not-allowed') return 'Permite el acceso al micrófono para dictar.';
     if (codigo === 'no-speech') return 'No se oyó nada; inténtalo de nuevo.';
     if (codigo === 'audio-capture') return 'No se encontró un micrófono.';
-    if (codigo === 'network') return 'El dictado necesita conexión a internet.';
+    if (codigo === 'network') return 'El dictado no está disponible en este navegador o sin conexión (Brave lo bloquea). Escribe tu pregunta o prueba en Edge o Chrome.';
     return 'No se pudo usar el dictado por voz.';
   }
 

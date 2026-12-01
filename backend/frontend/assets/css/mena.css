@@ -1,0 +1,96 @@
+/* Modulo "Mena IA": chat de pantalla completa, estilo asistente conversacional. */
+.mena-page .main-content{display:flex;flex-direction:column;height:100dvh;padding:18px 28px 14px}
+.mena-page .topbar{margin-bottom:14px;gap:12px}
+.mena-btn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:var(--radius-sm);cursor:pointer;font:inherit;font-size:.85rem}
+.mena-btn:hover{background:var(--surface-hover);border-color:rgba(var(--accent-rgb),.5)}
+.mena-shell{flex:1;min-height:0;display:flex;flex-direction:row;position:relative;width:100%;max-width:1180px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+.mena-scroll{flex:1;min-height:0;overflow-y:auto;padding:22px 26px;scroll-behavior:smooth}
+.mena-inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+
+.mena-welcome{text-align:center;padding:18px 0 6px}
+.mena-welcome h2{font-size:1.45rem;font-weight:700;letter-spacing:-.01em}
+.mena-welcome p{color:var(--text-muted);margin-top:6px;font-size:.95rem}
+.mena-sugs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;text-align:left}
+.mena-sug{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:13px 15px;color:var(--text);font:inherit;font-size:.9rem;cursor:pointer;text-align:left;line-height:1.4;transition:transform .15s,border-color .15s,background .15s}
+.mena-sug:hover{transform:translateY(-2px);border-color:rgba(var(--accent-rgb),.55);background:rgba(255,255,255,.08)}
+.mena-sug small{display:block;color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+
+.m-msg{display:flex;gap:12px}
+.m-msg.user{justify-content:flex-end}
+.m-bub{background:linear-gradient(135deg,var(--primary),#3a6aa8);border-radius:18px 18px 4px 18px;padding:10px 15px;max-width:82%;white-space:pre-wrap;word-break:break-word;font-size:.95rem}
+.m-ico{width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(135deg,#36ada3,#2f578a);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;color:#fff;box-shadow:0 0 0 2px rgba(138,164,255,.4)}
+.m-body{flex:1;min-width:0;font-size:.95rem;line-height:1.7;word-break:break-word}
+.m-body p+p{margin-top:8px}
+.m-body ul,.m-body ol{margin:8px 0 8px 22px}
+.m-body li+li{margin-top:4px}
+.m-body h4{margin:10px 0 4px;font-size:1rem}
+.m-body strong{color:#fff}
+.m-msg.error .m-body{color:var(--danger)}
+.m-tools{margin-top:6px;display:flex;gap:6px}
+.m-tool{background:none;border:1px solid transparent;color:var(--text-muted);border-radius:8px;padding:3px 9px;font:inherit;font-size:.78rem;cursor:pointer}
+.m-tool:hover{border-color:var(--border);color:var(--text)}
+.mena-chips{max-width:760px;margin:0 auto 8px;display:flex;flex-wrap:wrap;gap:8px}
+.mena-chip{background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.4);color:var(--text);border-radius:999px;padding:6px 13px;font:inherit;font-size:.82rem;cursor:pointer}
+.mena-chip:hover{background:rgba(var(--accent-rgb),.25)}
+
+.m-typing{display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:.88rem}
+.m-typing .pt{display:inline-flex;gap:4px}
+.m-typing .pt i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:m-pt 1.2s infinite ease-in-out}
+.m-typing .pt i:nth-child(2){animation-delay:.15s}.m-typing .pt i:nth-child(3){animation-delay:.3s}
+@keyframes m-pt{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
+
+.mena-composer{padding:12px 22px 10px;border-top:1px solid var(--border);background:rgba(0,0,0,.12)}
+.mena-box{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:22px;padding:7px 8px 7px 18px;transition:border-color .15s}
+.mena-box:focus-within{border-color:rgba(var(--accent-rgb),.7)}
+.mena-box textarea{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:.95rem;resize:none;max-height:170px;line-height:1.5;padding:7px 0}
+.mena-box textarea::placeholder{color:var(--text-muted)}
+.mena-ib{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:#fff}
+.mena-mic{background:rgba(255,255,255,.1)}
+.mena-mic[aria-pressed="true"]{background:var(--danger);color:#1b1010}
+.mena-send{background:linear-gradient(135deg,var(--accent),var(--primary))}
+.mena-send:disabled{opacity:.4;cursor:not-allowed}
+.mena-nota{max-width:760px;margin:7px auto 0;text-align:center;color:var(--text-muted);font-size:.72rem}
+
+
+.mena-chat{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.mena-scrollwrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.mena-down{position:absolute;right:24px;bottom:14px;background:linear-gradient(135deg,var(--accent),var(--primary));color:#fff;border:0;border-radius:999px;padding:8px 15px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;box-shadow:0 8px 20px -6px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.mena-down.show{opacity:1;transform:none;pointer-events:auto}
+.mena-solo-movil{display:none}
+
+/* Historial de conversaciones (barra lateral estilo ChatGPT) */
+.mena-hist{width:272px;flex:none;display:flex;flex-direction:column;background:rgba(0,0,0,.2);border-right:1px solid var(--border)}
+.mh-top{padding:12px}
+.mh-new{width:100%;justify-content:center;font-weight:600;background:rgba(var(--accent-rgb),.14);border-color:rgba(var(--accent-rgb),.45)}
+.mh-list{flex:1;overflow-y:auto;padding:0 8px 8px}
+.mh-grupo{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);padding:12px 8px 4px}
+.mh-vacio{color:var(--text-muted);font-size:.82rem;padding:14px 10px;text-align:center}
+.mh-item{display:flex;align-items:center;border-radius:10px;border:1px solid transparent}
+.mh-item:hover{background:rgba(255,255,255,.07)}
+.mh-item.active{background:rgba(var(--accent-rgb),.16);border-color:rgba(var(--accent-rgb),.4)}
+.mh-titulo{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;font-size:.86rem;text-align:left;padding:9px 10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-acc{display:flex;gap:2px;padding-right:4px;opacity:.55}
+.mh-item:hover .mh-acc,.mh-item.active .mh-acc,.mh-item:focus-within .mh-acc{opacity:1}
+.mh-ib{background:none;border:0;color:var(--text);cursor:pointer;border-radius:7px;padding:4px 6px;font-size:.8rem}
+.mh-ib:hover{background:rgba(255,255,255,.15)}
+.mh-foot{padding:10px 12px;border-top:1px solid var(--border)}
+.mh-clear{width:100%;background:none;border:1px solid rgba(var(--danger-rgb),.4);color:var(--danger);border-radius:var(--radius-sm);padding:7px;font:inherit;font-size:.8rem;cursor:pointer}
+.mh-clear:hover{background:rgba(var(--danger-rgb),.12)}
+
+@media (max-width:980px){
+  .mena-solo-movil{display:inline-flex}
+  .mena-hist{position:absolute;z-index:6;top:0;bottom:0;left:0;transform:translateX(-102%);transition:transform .22s;background:#10163f;box-shadow:12px 0 30px -12px rgba(0,0,0,.7)}
+  .mena-hist.open{transform:none}
+}
+
+@media (max-width:768px){
+  .mena-page .main-content{padding:10px 10px 8px}
+  .mena-scroll{padding:16px 14px}
+  .mena-sugs{grid-template-columns:1fr}
+  .m-bub{max-width:92%}
+  .mena-composer{padding:10px 12px 8px}
+  .mena-page .topbar{flex-direction:row;justify-content:flex-start;margin-bottom:10px}
+  .mena-page .topbar h1{font-size:1.15rem;flex:1}
+  .mena-page .btn-menu-toggle{width:auto;padding:6px 12px;min-height:36px}
+  .mena-btn{padding:6px 10px;font-size:.78rem}
+}

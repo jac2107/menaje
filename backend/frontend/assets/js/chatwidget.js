@@ -46,10 +46,14 @@ class ChatWidget {
                 <!-- Cabecera del chat -->
                 <div class="chat-header">
                     <h3>🤖 Asistente de Menaje</h3>
-                    <button class="chat-close-btn" id="close-chat">✕</button>
+                    <div class="chat-header-actions">
+                        <button class="chat-close-btn" id="clear-chat" type="button" title="Limpiar la conversación" aria-label="Limpiar la conversación">🧹</button>
+                        <button class="chat-close-btn" id="close-chat" type="button" aria-label="Cerrar el chat">✕</button>
+                    </div>
                 </div>
 
                 <!-- Área de mensajes -->
+                <div class="chat-messages-wrap">
                 <div class="chat-messages" id="chat-messages">
                     <div class="chat-message bot-message">
                         <div class="message-content">
@@ -66,6 +70,8 @@ class ChatWidget {
                         </div>
                         <span class="message-timestamp">Justo ahora</span>
                     </div>
+                </div>
+                <button class="chat-scroll-bottom" id="chat-scroll-bottom" type="button" aria-label="Ir al último mensaje">⬇ Último mensaje</button>
                 </div>
 
                 <!-- Sugerencias clicables (preguntas de ejemplo y productos que el asistente encontro) -->
@@ -117,6 +123,23 @@ class ChatWidget {
 
         document.getElementById('close-chat').addEventListener('click', () => {
             this.toggle();
+        });
+
+        // Limpiar la conversacion (pide confirmacion: no se puede deshacer)
+        document.getElementById('clear-chat').addEventListener('click', () => {
+            if (this.conversationHistory.length === 0 && this.messagesContainer.children.length <= 1) return;
+            if (window.confirm('¿Limpiar todos los mensajes de esta conversación?')) this.clearChat();
+        });
+
+        // Boton "ir al ultimo mensaje": aparece cuando el usuario sube en la conversacion
+        const bajar = document.getElementById('chat-scroll-bottom');
+        const actualizarBajar = () => {
+            const m = this.messagesContainer;
+            bajar.classList.toggle('show', m.scrollHeight - m.scrollTop - m.clientHeight > 120);
+        };
+        this.messagesContainer.addEventListener('scroll', actualizarBajar);
+        bajar.addEventListener('click', () => {
+            this.messagesContainer.scrollTo({ top: this.messagesContainer.scrollHeight, behavior: 'smooth' });
         });
 
         document.getElementById('chat-launcher').addEventListener('click', () => {
@@ -433,6 +456,13 @@ class ChatWidget {
             '¡Conversación limpiada! Estoy listo para ayudarte de nuevo. 🎉',
             'bot'
         );
+        // Aviso de sistema: el avatar no lo lee en voz alta
+        const aviso = this.messagesContainer.lastElementChild;
+        if (aviso) aviso.dataset.silencio = '1';
+        // Vuelven las preguntas de ejemplo
+        if (window.ClienteIA) {
+            this.mostrarSugerencias(window.ClienteIA.SUGERENCIAS_CHAT.map((q) => ({ etiqueta: q, mensaje: q })));
+        }
     }
 
     /**
@@ -453,4 +483,10 @@ class ChatWidget {
 // Inicializar cuando el DOM está listo
 document.addEventListener('DOMContentLoaded', () => {
     window.chatWidget = new ChatWidget('chat-container');
+});
+// Avatar basico (solo presentacion): se carga aparte para no mezclarlo con la logica del chat.
+document.addEventListener('DOMContentLoaded', () => {
+    const s = document.createElement('script');
+    s.src = '/assets/js/avatar.js';
+    document.head.appendChild(s);
 });

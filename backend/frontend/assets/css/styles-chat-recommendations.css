@@ -72,8 +72,22 @@
 }
 .chat-close-btn:hover { color: var(--text, #F3F5FA); }
 
+.chat-header-actions { display: flex; align-items: center; gap: 4px; }
+.chat-messages-wrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.chat-scroll-bottom {
+  position: absolute; right: 12px; bottom: 10px;
+  background: linear-gradient(135deg, var(--accent, #36ada3), var(--primary, #2f578a));
+  color: #fff; border: 0; border-radius: 999px; padding: 6px 12px;
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgba(0,0,0,.6);
+  opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.chat-scroll-bottom.show { opacity: 1; transform: none; pointer-events: auto; }
+
 .chat-messages {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 14px;
   display: flex;
