@@ -144,7 +144,7 @@ cd backend  && npm test                                                     # 48
 ```
 No llaman a Gemini. Mediciones guardadas: `python-ml/resultados_precision_busqueda.txt`,
 `resultados_carga_busqueda.txt`, `resultados_seguridad.txt`, `resultados_umbral_chat.txt`.
-Informes por fase: `INFORME_FASE3_PRONOSTICO_DEMANDA.md`, `INFORME_FASE4_PANEL_ADMIN.md`.
+Informes por fase: [`INFORME_FASE3_PRONOSTICO_DEMANDA.md`](../informes/INFORME_FASE3_PRONOSTICO_DEMANDA.md), [`INFORME_FASE4_PANEL_ADMIN.md`](../informes/INFORME_FASE4_PANEL_ADMIN.md).
 
 ## Fase 6B — contexto RAG, serie temporal, riesgo de faltante, métricas y mejoras del cliente
 
@@ -155,7 +155,7 @@ Migración `008_fase6b_contexto_serie_metricas.sql` (aditiva): columna `conversa
 * **Riesgo de faltante.** `POST /api/ia/riesgo-faltante` cruza el pronóstico con el stock disponible (`stock_total − stock_baja`, activos; **no** descuenta alquileres ya reservados): *alcanza* (stock ≥ demanda × `RIESGO_MARGEN_JUSTO`, 1.2), *justo* (entre la demanda y esa cifra), *faltará* (stock < demanda). El panel lo muestra por categoría junto al pronóstico.
 * **Métricas de uso.** `GET /api/ia/metricas-uso?dias=14`: consultas, tokens, errores de Gemini y búsquedas sin resultado por día (de `conversaciones_ia` y `busquedas_ia`; cada búsqueda semántica o de similares queda anotada).
 * **Cliente.** Botón *Productos similares* en las tarjetas del catálogo (`GET /api/ia/productos-similares/:id`, pgvector sobre el embedding ya guardado), sugerencias clicables bajo la búsqueda y en el chat (preguntas de ejemplo y productos que halló el RAG), indicador de espera por pasos y dictado por voz con la API del navegador (el botón 🎤 solo aparece si el navegador la soporta; en Chrome/Edge necesita internet y permiso de micrófono).
-* **Búsqueda por imagen: no implementada.** Solo 8 de 38 productos tienen foto real; ver `docs/fase6b-busqueda-por-imagen.md`.
+* **Búsqueda por imagen: no implementada.** Solo 8 de 38 productos tienen foto real; ver [`docs/informes/fase6b-busqueda-por-imagen.md`](../informes/fase6b-busqueda-por-imagen.md).
 * Datos para el informe: `docs/informe-datos/`.
 
 ## Rutas nuevas (todas solo rol `dueno`, salvo búsqueda)
